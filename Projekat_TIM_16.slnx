@@ -3,10 +3,10 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Common/Common.vcxproj" />
-  <Project Path="Crew/Crew.vcxproj" />
-  <Project Path="DataStructures/DataStructures.vcxproj" />
-  <Project Path="Reporter/Reporter.vcxproj" />
-  <Project Path="Server/Server.vcxproj" />
-  <Project Path="Tests/Tests.vcxproj" />
+  <Project Path="Common/Common.vcxproj" Id="85690da8-3814-42e7-b615-d30786cd38aa" />
+  <Project Path="Crew/Crew.vcxproj" Id="0052ff94-f676-4cab-b54a-5ce0ea57e7a0" />
+  <Project Path="DataStructures/DataStructures.vcxproj" Id="4b8715b7-0316-445f-95ac-5401c2f26355" />
+  <Project Path="Reporter/Reporter.vcxproj" Id="5436c04c-8537-4df3-9350-3d8f8caa1f97" />
+  <Project Path="Server/Server.vcxproj" Id="44c616f6-6c1b-419d-b29a-93662b23b7e5" />
+  <Project Path="Tests/Tests.vcxproj" Id="1dd60fef-0738-4461-b1e5-d2b8cb70cb76" />
 </Solution>
