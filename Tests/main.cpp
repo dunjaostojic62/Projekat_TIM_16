@@ -10,7 +10,7 @@ int main()
 #ifdef _DEBUG
     _CrtSetDbgFlag(
         _CrtSetDbgFlag(_CRTDBG_REPORT_FLAG)
-        | _CRTDBG_ALLOC_MEM_DF);
+    | _CRTDBG_ALLOC_MEM_DF);
 
     _CrtSetReportMode(_CRT_WARN, _CRTDBG_MODE_DEBUG);
 #endif

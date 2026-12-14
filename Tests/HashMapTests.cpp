@@ -26,17 +26,12 @@ static void TestBasicOperations(int& failures)
     int value = 100;
     int duplicate = 200;
 
-    Check(!HashMapInit(nullptr, 8),
-        "Null map rejected", failures);
-
-    Check(!HashMapInit(&map, 0),
-        "Zero capacity rejected", failures);
+    Check(!HashMapInit(nullptr, 8), "Null map rejected", failures);
+    Check(!HashMapInit(&map, 0), "Zero capacity rejected", failures);
 
     bool initialized = HashMapInit(&map, 8);
 
-    Check(initialized,
-        "Initialization", failures);
-
+    Check(initialized, "Initialization", failures);
     if (!initialized)
     {
         return;
@@ -74,8 +69,7 @@ static void TestCollisions(int& failures)
 
     bool initialized = HashMapInit(&map, 8);
 
-    Check(initialized,
-        "Collision map initialization", failures);
+    Check(initialized, "Collision map initialization", failures);
 
     if (!initialized)
     {
@@ -121,8 +115,7 @@ static void TestRehash(int& failures)
 
     bool initialized = HashMapInit(&map, 4);
 
-    Check(initialized,
-        "Rehash map initialization", failures);
+    Check(initialized, "Rehash map initialization", failures);
 
     if (!initialized)
     {
@@ -131,27 +124,13 @@ static void TestRehash(int& failures)
 
     int values[4] = { 10, 50, 130, 90 };
 
-    Check(HashMapInsert(&map, 1, &values[0]),
-        "Insert key 1", failures);
-
-    Check(HashMapInsert(&map, 5, &values[1]),
-        "Insert key 5", failures);
-
-    Check(HashMapInsert(&map, 13, &values[2]),
-        "Insert key 13", failures);
-
-    Check(map.capacity == 4,
-        "Capacity before rehash", failures);
-
-    Check(HashMapInsert(&map, 9, &values[3]),
-        "Insert element triggering rehash", failures);
-
-    Check(map.capacity == 8,
-        "Capacity doubled", failures);
-
-    Check(HashMapSize(&map) == 4,
-        "Size preserved after rehash", failures);
-
+    Check(HashMapInsert(&map, 1, &values[0]), "Insert key 1", failures);
+    Check(HashMapInsert(&map, 5, &values[1]), "Insert key 5", failures);
+    Check(HashMapInsert(&map, 13, &values[2]), "Insert key 13", failures);
+    Check(map.capacity == 4, "Capacity before rehash", failures);
+    Check(HashMapInsert(&map, 9, &values[3]), "Insert element triggering rehash", failures);
+    Check(map.capacity == 8, "Capacity doubled", failures);
+    Check(HashMapSize(&map) == 4, "Size preserved after rehash", failures);
     Check(HashMapFind(&map, 1) == &values[0] &&
         HashMapFind(&map, 5) == &values[1] &&
         HashMapFind(&map, 13) == &values[2] &&
@@ -181,9 +160,7 @@ static void TestLargeMap(int& failures)
     }
 
     int* values = (int*)malloc(COUNT * sizeof(int));
-
     Check(values != nullptr, "Allocate test values", failures);
-
     if (values == nullptr)
     {
         HashMapDestroy(&map);
@@ -203,11 +180,8 @@ static void TestLargeMap(int& failures)
         }
     }
 
-    Check(allInserted,
-        "Insert 10000 elements", failures);
-
-    Check(HashMapSize(&map) == COUNT,
-        "Size equals 10000", failures);
+    Check(allInserted, "Insert 10000 elements", failures);
+    Check(HashMapSize(&map) == COUNT, "Size equals 10000", failures);
 
     bool allFound = true;
 
