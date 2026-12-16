@@ -11,13 +11,13 @@ static void AppendNode(PriorityQueueLevel* level, PriorityQueueNode* node)
 	node->next = nullptr;
 	if (level->tail == nullptr)
 	{
-		level->head = node;
+		level->head = node; //novi cvor postaje prvi cvor reda 
 	}
 	else
 	{
-		level->tail->next = node;
+		level->tail->next = node; // prethodni posledednji cvor povezujemo da novim cvorom
 	}
-	level->tail = node;
+	level->tail = node; 
 }
 
 static PriorityQueueNode* DetachNode(PriorityQueueLevel* level, uint32_t faultId)
@@ -29,7 +29,7 @@ static PriorityQueueNode* DetachNode(PriorityQueueLevel* level, uint32_t faultId
 	{
 		if (current->faultId == faultId)
 		{
-			if (previous == nullptr)
+			if (previous == nullptr) //ako prethodni ne postoji
 			{
 				level->head = current->next;
 			}
@@ -59,6 +59,7 @@ bool PriorityQueueInit(PriorityQueue* queue, uint32_t levelCount)
 		return false;
 	}
 
+	//sprecavamo ponovno inicijalizovanje i prekoracenje maksimalne alokacije 
 	if (queue->levels != nullptr || levelCount > SIZE_MAX / sizeof(PriorityQueueLevel))
 	{
 		return false;
@@ -84,13 +85,14 @@ bool PriorityQueuePush(PriorityQueue* queue, uint32_t faultId, uint32_t priority
 	}
 
 	PriorityQueueNode* node = (PriorityQueueNode*)malloc(sizeof(PriorityQueueNode));
-
+	//provera uspesnosti alokacije
 	if (node == nullptr)
 	{
 		return false;
 	}
 
 	node->faultId = faultId;
+	//priority - 1 jer niz pocinje od 0 indeksa a prioriteti od 1 
 	PriorityQueueLevel* level = &queue->levels[priority - 1];
 	AppendNode(level,node);
 	queue->size++;

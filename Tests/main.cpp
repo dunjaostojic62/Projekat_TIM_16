@@ -1,4 +1,5 @@
 #include "HashMapTests.h"
+#include "PriorityQueueTests.h"
 #include <stdio.h>
 
 #ifdef _DEBUG
@@ -10,12 +11,14 @@ int main()
 #ifdef _DEBUG
     _CrtSetDbgFlag(
         _CrtSetDbgFlag(_CRTDBG_REPORT_FLAG)
-    | _CRTDBG_ALLOC_MEM_DF);
+        | _CRTDBG_ALLOC_MEM_DF);
 
     _CrtSetReportMode(_CRT_WARN, _CRTDBG_MODE_DEBUG);
 #endif
 
     int failures = RunHashMapTests();
+
+    failures += RunPriorityQueueTests();
 
 #ifdef _DEBUG
     printf("\n=== MEMORY LEAK CHECK ===\n");
@@ -30,6 +33,8 @@ int main()
         printf("[PASS] No memory leaks detected!\n");
     }
 #endif
+
+    printf("\nTotal failed checks: %d\n", failures);
 
     return failures;
 }
