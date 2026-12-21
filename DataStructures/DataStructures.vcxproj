@@ -153,10 +153,12 @@
   <ItemGroup>
     <ClCompile Include="DataStructures.cpp" />
     <ClCompile Include="HashMap.cpp" />
+    <ClCompile Include="OfferedCrewList.cpp" />
     <ClCompile Include="PriorityQueue.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="HashMap.h" />
+    <ClInclude Include="OfferedCrewList.h" />
     <ClInclude Include="PriorityQueue.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
