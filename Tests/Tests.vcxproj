@@ -157,11 +157,13 @@
   <ItemGroup>
     <ClCompile Include="HashMapTests.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="MinHeapTests.cpp" />
     <ClCompile Include="OfferedCrewListTests.cpp" />
     <ClCompile Include="PriorityQueueTests.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="HashMapTests.h" />
+    <ClInclude Include="MinHeapTests.h" />
     <ClInclude Include="OfferedCrewListTests.h" />
     <ClInclude Include="PriorityQueueTests.h" />
   </ItemGroup>

@@ -1,6 +1,7 @@
 #include "HashMapTests.h"
 #include "PriorityQueueTests.h"
 #include "OfferedCrewListTests.h"
+#include "MinHeapTests.h"
 #include <stdio.h>
 
 #ifdef _DEBUG
@@ -18,9 +19,9 @@ int main()
 #endif
 
     int failures = RunHashMapTests();
-
     failures += RunPriorityQueueTests();
     failures += RunOfferedCrewListTests();
+    failures += RunMinHeapTests();
 
 #ifdef _DEBUG
     printf("\n=== MEMORY LEAK CHECK ===\n");
